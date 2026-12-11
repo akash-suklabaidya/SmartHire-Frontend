@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/Button";
 import {
   clearSession,
@@ -42,6 +43,7 @@ export function RoleWorkspaceStub({
 
   function handleSignOut() {
     clearSession();
+    toast.success("Signed out");
     router.replace("/login");
   }
 
@@ -50,8 +52,8 @@ export function RoleWorkspaceStub({
   }
 
   return (
-    <main className="flex flex-1 items-center justify-center bg-canvas px-4 py-10">
-      <div className="w-full max-w-lg rounded-2xl border border-border bg-surface p-8 shadow-[0_12px_32px_-20px_rgba(23,38,64,0.14)]">
+    <main className="flex flex-1 items-center justify-center bg-canvas px-4 py-6 lg:py-10">
+      <div className="w-full max-w-lg rounded-2xl border border-border bg-surface p-6 shadow-[0_12px_32px_-20px_rgba(23,38,64,0.14)] lg:p-8">
         <div className="flex items-center justify-between gap-4">
           <span className="text-[18px] font-bold tracking-tight text-ink">
             SmartHire

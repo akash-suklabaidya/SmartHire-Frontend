@@ -1,11 +1,11 @@
-import { RoleWorkspaceStub } from "@/components/auth/RoleWorkspaceStub";
+import type { Metadata } from "next";
+import { RecruiterOverview } from "@/components/recruiter/RecruiterOverview";
+
+export const metadata: Metadata = {
+  title: "Hiring Overview | SmartHire",
+  description: "Recruiter overview of active jobs and candidate pipeline.",
+};
 
 export default function RecruiterPage() {
-  return (
-    <RoleWorkspaceStub
-      expectedRole="RECRUITER"
-      title="Recruiter Workspace"
-      subtitle="Authentication is connected. Job posting, AI candidate matching, and applicant reviews will live here next."
-    />
-  );
+  return <RecruiterOverview />;
 }

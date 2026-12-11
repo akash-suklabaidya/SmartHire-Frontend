@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { toast } from "sonner";
 import { AuthShell } from "./AuthShell";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
@@ -48,6 +49,7 @@ export function LoginForm() {
         return;
       }
 
+      toast.success("Signed in successfully");
       router.replace(getRoleHomePath(session.role));
     } catch (err) {
       if (err instanceof ApiError) {

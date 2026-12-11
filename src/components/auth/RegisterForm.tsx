@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { AuthShell } from "./AuthShell";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
@@ -82,6 +83,7 @@ export function RegisterForm() {
         });
         const session = saveSessionToken(loginResponse.data);
         if (session) {
+          toast.success("Account created! Welcome to SmartHire.");
           router.replace(getRoleHomePath(session.role));
           return;
         }
@@ -89,6 +91,7 @@ export function RegisterForm() {
         // Registration succeeded even if auto-login failed; fall back to /login.
       }
 
+      toast.success("Account created! Sign in to continue.");
       router.replace("/login?registered=1");
     } catch (err) {
       if (err instanceof ApiError) {

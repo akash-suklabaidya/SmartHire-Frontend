@@ -40,7 +40,7 @@ export function Input({
           type={resolvedType}
           aria-invalid={Boolean(error)}
           className={cn(
-            "h-11 w-full rounded-lg border bg-surface px-3.5 text-[14px] text-ink",
+            "h-11 w-full rounded-lg border bg-surface px-3.5 text-[16px] text-ink lg:text-[14px]",
             "placeholder:text-ink-subtle transition-colors",
             "focus:outline-none focus:ring-3",
             isPassword && "pr-11",

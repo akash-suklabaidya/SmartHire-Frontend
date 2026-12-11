@@ -33,3 +33,23 @@ export interface AuthSession {
   role: UserRole;
   expiresAt: number | null;
 }
+
+export interface Job {
+  id: number;
+  title: string;
+  description: string;
+  createdAt: string;
+}
+
+export interface CreateJobPayload {
+  title: string;
+  description: string;
+}
+
+export interface JobApplicant {
+  user_id: number;
+  email: string;
+  applied_at: string | null;
+  match_percentage: number | null;
+  ai_summary: string | null;
+}
